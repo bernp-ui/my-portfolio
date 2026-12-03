@@ -1,0 +1,502 @@
+/* portfolio.css ==========================================================================
+   COLOR PALETTE TOKENS (CHANGE COLORS HERE)
+   Edit these CSS variables once to update the whole dark-blue theme.
+   ========================================================================== */
+:root {
+  /* --- Page Background Gradient (Deep Navy -> Midnight Royal Blue) --- */
+  --bg-deep: #030a17;            /* Deepest navy background base */
+  --bg-mid: #071936;             /* Mid navy tone */
+  --bg-glow: #0e2f63;            /* Center ambient blue glow */
+
+  /* --- Billowing Cloud Plume Colors (Electric Sky Blue -> Cyan -> Deep Navy) --- */
+  --cloud-highlight: #7dd3fc;    /* Brightest sunlit cyan-blue highlight */
+  --cloud-bright: #0ea5e9;       /* Vivid electric sky blue */
+  --cloud-mid: #0284c7;          /* Rich medium blue cloud body */
+  --cloud-shadow: #071b3d;       /* Deep dark-blue smoke shadow */
+
+  /* --- Typography & Floating Badge Colors --- */
+  --text-main: #ffffff;          /* Main headings ("Hi, I'm Bernice"), nav & buttons */
+  --text-muted: #cbd5e1;         /* Subtitle & secondary nav links */
+  --btn-primary-bg: #7dd3fc;     /* "View My Work" pill button fill */
+  --btn-primary-text: #041226;   /* "View My Work" button text color */
+  --glass-bg: rgba(10, 25, 52, 0.58);          /* Floating skill badge & navbar glass fill */
+  --glass-border: rgba(148, 163, 184, 0.28);  /* Subtle glass border */
+  --connector-line: rgba(148, 163, 184, 0.28); /* Fine guide lines from badges */
+  --text-shadow-dark: rgba(2, 8, 20, 0.85);     /* Drop shadow over clouds */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--bg-glow) 0%,
+    var(--bg-mid) 50%,
+    var(--bg-deep) 100%
+  );
+  overflow-x: hidden;
+}
+
+.portfolio-shell {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Flowing Cloud Ribbons & Stardust Canvas */
+#living-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+/* Floating Capsule Top Navigation */
+.navbar {
+  position: relative;
+  z-index: 20;
+  width: min(1160px, 92vw);
+  margin: 1.15rem auto 0;
+  padding: 0.75rem 1.5rem;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 14px 34px rgba(2, 8, 20, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  font-size: 0.92rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 18px;
+}
+
+.brand-mark span {
+  display: block;
+  height: 3px;
+  background: var(--cloud-highlight);
+  border-radius: 2px;
+  transform: skewX(-18deg);
+}
+
+.brand-mark span:nth-child(2) {
+  width: 14px;
+}
+
+.brand-mark span:nth-child(3) {
+  width: 10px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text-main);
+}
+
+.nav-links .cta-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.nav-links .cta-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+/* Full-Viewport Hero Stage */
+.hero {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Giant Background Typography ("MY PORTFOLIO") */
+.bg-wordmark {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Anton", sans-serif;
+  font-size: clamp(6rem, 19.5vw, 20rem);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: rgba(148, 163, 184, 0.16); /* Large muted wordmark behind the cloud */
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Centered Billowing Blue Cloud Formation */
+.cloud-plume {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(500px, 42vw);
+  height: min(620px, 78vh);
+  z-index: 3;
+  pointer-events: none;
+  animation: plumeFloat 8s ease-in-out infinite alternate;
+}
+
+.cloud-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.cloud-billow-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: url(#billow-cloud-filter);
+}
+
+.cloud-shadow-base {
+  position: absolute;
+  inset: 14% 16%;
+  border-radius: 48% 52% 46% 54%;
+  background: radial-gradient(
+    circle at 50% 55%,
+    var(--cloud-shadow),
+    rgba(3, 10, 23, 0.65) 75%,
+    transparent 100%
+  );
+  filter: blur(20px);
+}
+
+.cloud-puff {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 30%,
+    var(--cloud-highlight) 0%,
+    var(--cloud-bright) 38%,
+    var(--cloud-mid) 72%,
+    var(--cloud-shadow) 100%
+  );
+  box-shadow:
+    inset -14px -18px 28px rgba(4, 15, 38, 0.65),
+    inset 8px 10px 18px rgba(186, 230, 253, 0.45),
+    0 16px 36px rgba(2, 8, 23, 0.5);
+  animation: puffBillow 6.5s ease-in-out infinite alternate;
+}
+
+.puff-center {
+  width: 62%;
+  height: 56%;
+  top: 22%;
+  left: 19%;
+}
+
+.puff-upper-left {
+  width: 44%;
+  height: 36%;
+  top: 6%;
+  left: 24%;
+  animation-delay: -1s;
+}
+
+.puff-upper-right {
+  width: 42%;
+  height: 35%;
+  top: 10%;
+  right: 22%;
+  animation-delay: -2.2s;
+}
+
+.puff-mid-left {
+  width: 44%;
+  height: 38%;
+  top: 34%;
+  left: 10%;
+  animation-delay: -3.1s;
+}
+
+.puff-mid-right {
+  width: 44%;
+  height: 38%;
+  top: 36%;
+  right: 10%;
+  animation-delay: -4s;
+}
+
+.puff-lower-left {
+  width: 46%;
+  height: 36%;
+  bottom: 12%;
+  left: 18%;
+  animation-delay: -1.7s;
+}
+
+.puff-lower-right {
+  width: 44%;
+  height: 34%;
+  bottom: 14%;
+  right: 20%;
+  animation-delay: -2.9s;
+}
+
+.cloud-rim-light {
+  position: absolute;
+  top: 14%;
+  left: 24%;
+  width: 52%;
+  height: 46%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 48% 35%,
+    rgba(224, 242, 254, 0.42),
+    rgba(56, 189, 248, 0.14) 65%,
+    transparent 100%
+  );
+  filter: blur(14px);
+}
+
+/* Centerpiece Greeting Directly Over the Cloud (No White Glass Box) */
+.hero-centerpiece {
+  position: relative;
+  z-index: 6;
+  text-align: center;
+  max-width: 640px;
+  padding: 0 1.5rem;
+  transition: transform 0.16s ease-out;
+}
+
+.hero-greeting {
+  font-size: clamp(2.8rem, 5.6vw, 4.7rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  text-shadow:
+    0 6px 24px var(--text-shadow-dark),
+    0 2px 8px var(--text-shadow-dark);
+}
+
+.hero-subtext {
+  margin: 0.7rem auto 1.45rem;
+  max-width: 500px;
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-shadow: 0 3px 14px var(--text-shadow-dark);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  padding: 0.68rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: 0 10px 24px rgba(2, 8, 23, 0.45);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.btn-glass {
+  padding: 0.68rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(8, 20, 44, 0.62);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-glass:hover {
+  background: rgba(15, 36, 76, 0.8);
+  transform: translateY(-2px);
+}
+
+/* Floating Skill Badges with Thin Connector Lines */
+.floating-badge {
+  position: absolute;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 10px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 26px rgba(2, 8, 23, 0.42);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-main);
+  animation: floatBob 5.5s ease-in-out infinite alternate;
+}
+
+.floating-badge::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 68px;
+  height: 1px;
+  background: var(--connector-line);
+  pointer-events: none;
+}
+
+.badge-icon {
+  font-size: 0.9rem;
+  color: var(--cloud-highlight);
+}
+
+.badge-tl { top: 24%; left: 16%; animation-delay: 0s; }
+.badge-tl::after { left: 100%; transform: rotate(22deg); transform-origin: left center; }
+
+.badge-ml { top: 53%; left: 6%; animation-delay: -1.2s; }
+.badge-ml::after { left: 100%; transform: rotate(0deg); }
+
+.badge-bl { bottom: 18%; left: 16%; animation-delay: -2.4s; }
+.badge-bl::after { left: 100%; transform: rotate(-28deg); transform-origin: left center; }
+
+.badge-tr { top: 29%; right: 17%; animation-delay: -0.8s; }
+.badge-tr::after { right: 100%; transform: rotate(-18deg); transform-origin: right center; }
+
+.badge-mr { top: 49%; right: 5%; animation-delay: -2s; }
+.badge-mr::after { right: 100%; transform: rotate(0deg); }
+
+.badge-br { bottom: 26%; right: 16%; animation-delay: -3.2s; }
+.badge-br::after { right: 100%; transform: rotate(24deg); transform-origin: right center; }
+
+@keyframes plumeFloat {
+  0% { transform: translate(-50%, -50%) scale(0.98); }
+  100% { transform: translate(-50%, -52%) scale(1.03); }
+}
+
+@keyframes puffBillow {
+  0% { transform: translate(0, 0) scale(0.97); }
+  100% { transform: translate(6px, -8px) scale(1.05); }
+}
+
+@keyframes floatBob {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-9px); }
+}
+
+@media (max-width: 960px) {
+  .portfolio-shell {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .navbar {
+    padding: 0.7rem 1rem;
+  }
+
+  .nav-links a:not(.cta-btn) {
+    display: none;
+  }
+
+  .hero {
+    flex-direction: column;
+    padding: 2rem 1.25rem 3rem;
+    gap: 1rem;
+  }
+
+  .bg-wordmark {
+    font-size: clamp(3.4rem, 14vw, 6rem);
+  }
+
+  .cloud-plume {
+    width: min(360px, 84vw);
+    height: min(380px, 56vh);
+  }
+
+  .floating-badge {
+    position: static;
+    animation: none;
+  }
+
+  .floating-badge::after {
+    display: none;
+  }
+
+  /* Silky Cloud-Wave & Stardust Canvas */
+#living-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.95;
+}
+}
