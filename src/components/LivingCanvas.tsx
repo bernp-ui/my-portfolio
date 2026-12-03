@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-// living canvas.tsx
 
 interface SweepingArc {
   startXRatio: number;
@@ -27,9 +26,7 @@ interface StardustMote {
   twinklePhase: number;
 }
 
-// ==========================================================================
 // CANVAS COLORS (CHANGE COLORS HERE)
-// ==========================================================================
 const ARC_HIGHLIGHT_RGB = "186, 232, 255"; // Bright icy-cyan highlight along the sweeping curve
 const ARC_MID_RGB = "56, 189, 248";       // Main electric sky-blue ribbon glow
 const ARC_SHADOW_RGB = "15, 76, 175";      // Deep royal-blue outer fade
